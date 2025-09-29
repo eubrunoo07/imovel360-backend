@@ -17,6 +17,13 @@ public class Seller {
 
     @Column
     private String name;
+    @Column
+    private Integer sales;
+    @Column
+    private Integer services;
+    @Column
+    private Integer appointments;
+
     @OneToMany(mappedBy = "seller", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Customer> customers = new ArrayList<>();
 
