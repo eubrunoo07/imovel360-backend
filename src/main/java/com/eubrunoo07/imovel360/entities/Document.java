@@ -3,13 +3,19 @@ package com.eubrunoo07.imovel360.entities;
 
 import com.eubrunoo07.imovel360.enums.DocumentType;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "documents_tb")
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Document {
 
     @Id
@@ -28,7 +34,10 @@ public class Document {
     private String name;
     private String archiveType;
     private Long size;
-    private String path;
     private LocalDateTime uploadDate;
+
+    @Column
+    @Lob
+    private byte[] file;
 
 }

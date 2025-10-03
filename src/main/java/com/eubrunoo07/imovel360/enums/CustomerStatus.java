@@ -5,7 +5,10 @@ import lombok.Getter;
 @Getter
 public enum CustomerStatus {
     SCHEDULED("Agendado"),
-    FIRST_SERVICE("Primeiro Atendimento"),
+    FIRST_VISIT_SCHEDULED("Primeira Visita Agendada"),
+    FIRST_SERVICE("Primeiro Atendimento Realizado"),
+    SECOND_SERVICE_SCHEDULED("Segunda Visita Agendada"),
+    WAS_NOT_PRESENT("Não compareceu"),
     CONTRACT_SIGNED("Contrato Assinado"),
     LOST_SALE("Venda Perdida");
 
