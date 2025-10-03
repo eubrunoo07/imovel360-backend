@@ -1,11 +1,14 @@
 package com.eubrunoo07.imovel360.entities;
 
 import com.eubrunoo07.imovel360.enums.CustomerStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,6 +30,16 @@ public class Customer {
     @Column
     private String cpf;
     @Column
+    private String rg;
+    @Column
+    private BigDecimal liquidRent;
+    @Column
+    private BigDecimal totalCredit;
+    @Column
+    private BigDecimal liquidCredit;
+    @Column
+    private BigDecimal installmentsValue;
+    @Column
     private LocalDate bornDate;
     @Enumerated(EnumType.STRING)
     private CustomerStatus customerStatus;
@@ -34,6 +47,10 @@ public class Customer {
     private String observations;
     @Column
     private LocalDateTime registrationDate;
+    @Column
+    private LocalDate scheduledDay;
+    @Column
+    private LocalTime scheduledTime;
     @ManyToOne
     @JoinColumn(name = "seller_id")
     private Seller seller;
@@ -42,9 +59,11 @@ public class Customer {
     private Seller attendant;
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Document> documents = new ArrayList<>();
 
-    @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "customer", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @JsonIgnore
     private QualityControl qualityControl;
 
 }

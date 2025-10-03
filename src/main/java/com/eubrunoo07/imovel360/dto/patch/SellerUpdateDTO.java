@@ -1,4 +1,4 @@
-package com.eubrunoo07.imovel360.dto.update;
+package com.eubrunoo07.imovel360.dto.patch;
 
 import lombok.Builder;
 import lombok.Data;

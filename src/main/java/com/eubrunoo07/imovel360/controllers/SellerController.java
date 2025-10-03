@@ -2,7 +2,7 @@ package com.eubrunoo07.imovel360.controllers;
 
 import com.eubrunoo07.imovel360.dto.request.SellerRequestDTO;
 import com.eubrunoo07.imovel360.dto.response.SellerResponseDTO;
-import com.eubrunoo07.imovel360.dto.update.SellerUpdateDTO;
+import com.eubrunoo07.imovel360.dto.patch.SellerUpdateDTO;
 import com.eubrunoo07.imovel360.entities.Seller;
 import com.eubrunoo07.imovel360.services.SellerService;
 import jakarta.validation.Valid;
