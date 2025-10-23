@@ -1,5 +1,6 @@
 package com.eubrunoo07.imovel360.entities;
 
+import com.eubrunoo07.imovel360.enums.Administrator;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -22,7 +23,8 @@ public class Sale {
     @Column
     private String plan;
     @Column
-    private String administrator;
+    @Enumerated(EnumType.STRING)
+    private Administrator administrator;
     @Column
     private BigDecimal credit;
     @Column

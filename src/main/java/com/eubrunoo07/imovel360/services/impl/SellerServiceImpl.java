@@ -40,7 +40,7 @@ public class SellerServiceImpl implements SellerService {
                 .sales(seller.getSales())
                 .services(seller.getServices())
                 .appointments(seller.getAppointments())
-                .customersQuantity(seller.getCustomers().size())
+                .customersQuantity(sellerRepository.countCustomersBySellerId(seller.getId()))
                 .build());
     }
 
