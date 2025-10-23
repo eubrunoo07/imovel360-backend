@@ -7,9 +7,6 @@ import com.eubrunoo07.imovel360.dto.response.CustomerResponseDTO;
 import com.eubrunoo07.imovel360.entities.Customer;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
 
 public interface CustomerService {
     Customer createScheduledCustomer(@Valid CustomerScheduledRequestDTO dto);
@@ -21,6 +18,4 @@ public interface CustomerService {
     void scheduleCustomerSecondVisit(@Valid CustomerScheduledSecondVisitDTO dto, Long id);
 
     Customer findById(Long id);
-
-    void registryClose(Customer customer);
 }

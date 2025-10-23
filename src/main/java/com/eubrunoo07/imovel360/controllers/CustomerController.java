@@ -40,13 +40,6 @@ public class CustomerController {
         return ResponseEntity.status(HttpStatus.OK).body("Cliente agendado para segunda visita com sucesso");
     }
 
-    @PostMapping("/{id}/registrar-fechamento")
-    public ResponseEntity<String> registryClose(@PathVariable Long id){
-        Customer customer = customerService.findById(id);
-        customerService.registryClose(customer);
-        return ResponseEntity.status(HttpStatus.OK).body("Cliente fechado com sucesso.");
-    }
-
     @GetMapping("/")
     public Page<CustomerResponseDTO> getAllCustomers(
             @RequestParam(defaultValue = "0") int page,

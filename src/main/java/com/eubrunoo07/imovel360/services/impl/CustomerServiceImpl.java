@@ -57,27 +57,6 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void registryClose(Customer customer) {
-        customer.setCustomerStatus(CustomerStatus.CONTRACT_SIGNED);
-        customer.setScheduledTime(null);
-        customer.setScheduledDay(null);
-
-        Seller seller = customer.getSeller();
-        Seller attendant = customer.getAttendant();
-
-        if(seller.getId().equals(attendant.getId())){
-            seller.setSales(seller.getSales() + 1);
-        }
-        else{
-            seller.setSales(seller.getSales() + 1);
-            attendant.setSales(attendant.getSales() + 1);
-        }
-
-        sellerRepository.save(seller);
-        sellerRepository.save(attendant);
-    }
-
-    @Override
     public Page<CustomerResponseDTO> getAllCustomers(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size);
         Page<Customer> customers = customerRepository.findAll(pageRequest);
