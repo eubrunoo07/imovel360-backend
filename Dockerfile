@@ -1,18 +1,20 @@
+
 FROM eclipse-temurin:25-jdk AS build
 
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y maven
+
 COPY pom.xml .
 COPY src ./src
 
-RUN ./mvnw -q -e -DskipTests package \
-    || mvn -q -e -DskipTests package
+RUN mvn -q -e -DskipTests package
 
 FROM eclipse-temurin:25-jre-alpine AS final
 
 WORKDIR /app
 
-COPY --from=build  /app/target/Imovel-360-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
